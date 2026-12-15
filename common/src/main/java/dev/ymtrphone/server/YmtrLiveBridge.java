@@ -1,6 +1,6 @@
 package dev.ymtrphone.server;
 
-import dev.ymtrphone.core.BalanceMath;
+import dev.ymtrphone.core.ArrivalTiming;
 import dev.ymtrphone.core.LiveModels;
 import dev.ymtrphone.core.LiveRules;
 import mtr.data.DataCache;
@@ -67,7 +67,7 @@ public final class YmtrLiveBridge {
                         clean(destination, 120),
                         platform == null ? "" : clean(platform.name, 120),
                         route.color,
-                        entry.arrivalMillis <= now ? -1 : BalanceMath.remainingSeconds(entry.arrivalMillis, now),
+                        entry.arrivalMillis <= now ? -1 : ArrivalTiming.remainingSeconds(entry.arrivalMillis, now),
                         Math.max(1, entry.trainCars)));
             }
         }

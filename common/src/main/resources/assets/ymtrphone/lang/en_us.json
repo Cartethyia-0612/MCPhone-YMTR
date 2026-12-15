@@ -79,6 +79,7 @@
   "ymtrphone.time.arriving": "Arriving soon",
   "ymtrphone.time.arrived": "At platform",
   "ymtrphone.time.minutes": "about %s min",
+  "ymtrphone.time.under_minute": "under 1 min",
   "ymtrphone.time.less_minute": "under 1 min",
   "ymtrphone.time.just_now": "updated just now",
   "ymtrphone.time.seconds_ago": "updated %s s ago",

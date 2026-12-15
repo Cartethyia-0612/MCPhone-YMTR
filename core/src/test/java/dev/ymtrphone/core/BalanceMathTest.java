@@ -26,11 +26,4 @@ class BalanceMathTest {
         assertTrue(BalanceMath.add(0, -1).isEmpty());
     }
 
-    @Test
-    void etaRoundsUpAndNeverGoesNegative() {
-        assertEquals(0, BalanceMath.remainingSeconds(1000, 1000));
-        assertEquals(1, BalanceMath.remainingSeconds(1001, 1000));
-        assertEquals(1, BalanceMath.remainingSeconds(2000, 1000));
-        assertEquals(2, BalanceMath.remainingSeconds(2001, 1000));
-    }
 }

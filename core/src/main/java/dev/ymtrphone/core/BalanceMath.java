@@ -17,11 +17,4 @@ public final class BalanceMath {
         return OptionalInt.of((int) next);
     }
 
-    public static int remainingSeconds(long arrivalMillis, long nowMillis) {
-        long remaining = arrivalMillis - nowMillis;
-        if (remaining <= 0) {
-            return 0;
-        }
-        return (int) Math.min(Integer.MAX_VALUE, (remaining + 999L) / 1000L);
-    }
 }

@@ -3,6 +3,7 @@ package dev.ymtrphone.client;
 import com.november.mcphone.api.client.ui.IPhonePage;
 import com.november.mcphone.api.client.ui.PhoneCanvas;
 import com.november.mcphone.api.client.ui.PhoneStyle;
+import dev.ymtrphone.core.ArrivalTiming;
 import dev.ymtrphone.core.LiveModels;
 import dev.ymtrphone.core.RoutePlanner;
 import dev.ymtrphone.core.TextWrap;
@@ -830,9 +831,13 @@ final class TransitPage implements IPhonePage {
     }
 
     private String etaText(int seconds) {
-        if (seconds < 0) return tr("ymtrphone.time.arrived");
-        if (seconds < 60) return tr("ymtrphone.time.arriving");
-        return tr("ymtrphone.time.minutes", (seconds + 59) / 60);
+        ArrivalTiming.Reading reading = ArrivalTiming.describe(seconds);
+        return switch (reading.band()) {
+            case ARRIVED -> tr("ymtrphone.time.arrived");
+            case IMMINENT -> tr("ymtrphone.time.arriving");
+            case UNDER_MINUTE -> tr("ymtrphone.time.under_minute");
+            case MINUTES -> tr("ymtrphone.time.minutes", reading.minutes());
+        };
     }
 
     private String minutes(int seconds) {
