@@ -1,0 +1,40 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "GPL-3.0-or-later"
+[[mods]]
+modId = "ymtrphone"
+version = "${version}"
+displayName = "YMTR 随行 (MCPhone)"
+authors = "MCPhone YMTR add-on contributors"
+description = '''
+在 MCPhone 内查询 YMTR 余额、充值、线路与站点，并查看实时到站和规划行程。
+'''
+logoFile = "assets/ymtrphone/textures/app/transit.png"
+
+[[dependencies.ymtrphone]]
+modId = "forge"
+mandatory = true
+versionRange = "[47.4.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ymtrphone]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ymtrphone]]
+modId = "mcphone"
+mandatory = true
+versionRange = "[1.12.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ymtrphone]]
+modId = "mtr"
+mandatory = false
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
