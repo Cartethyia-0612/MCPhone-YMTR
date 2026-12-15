@@ -1,0 +1,24 @@
+=== fabric YmtrPhoneApp 1.0.1 vs 1.0.2 ===
+
+
+InputObject   :        0: ldc           #69                 // String 1.0.2
+SideIndicator : =>
+
+InputObject   :        0: ldc           #69                 // String 1.0.1
+SideIndicator : <=
+
+
+
+
+=== forge YmtrPhoneApp 1.0.1 vs 1.0.2 ===
+
+
+InputObject   :        0: ldc           #69                 // String 1.0.2
+SideIndicator : =>
+
+InputObject   :        0: ldc           #69                 // String 1.0.1
+SideIndicator : <=
+
+
+
+

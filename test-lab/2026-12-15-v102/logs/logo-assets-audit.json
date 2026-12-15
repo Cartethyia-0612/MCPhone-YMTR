@@ -1,0 +1,286 @@
+{
+  "checked_at_utc": "2026-12-15T10:32:40+00:00",
+  "icon_entry": "assets/ymtrphone/textures/app/transit.png",
+  "shared_source": {
+    "path": "common/src/main/resources/assets/ymtrphone/textures/app/transit.png",
+    "bytes": 183280,
+    "sha256": "d33a478bbf99d7204f82094b3ed02d2009f665fd000b6702240b98d89e96867d",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA",
+    "frames": 1,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_nonzero_bbox": [
+      7,
+      25,
+      1018,
+      1024
+    ],
+    "corners_rgba": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "readme_cover": {
+    "path": "docs/assets/logo_nanobanana.png",
+    "bytes": 816128,
+    "sha256": "f73d56908201519be4d9cadefdb51faa5d71e6b705412799e62cacd3b753a40d",
+    "in_either_102_jar": false
+  },
+  "loaders": {
+    "fabric": {
+      "jar": "dist/ymtrphone-1.20.1-fabric-1.0.2.jar",
+      "jar_bytes": 296310,
+      "jar_sha256": "675b4949467fd011a84822841a4f27b0d7026ec6dde4faed1c9e2a0588696a5d",
+      "matches_SHA256SUMS_txt": true,
+      "zip_crc_failure": null,
+      "metadata": {
+        "path": "fabric.mod.json",
+        "id": "ymtrphone",
+        "version": "1.0.2",
+        "icon": "assets/ymtrphone/textures/app/transit.png",
+        "points_to_shared_source": true
+      },
+      "packaged_icon": {
+        "bytes": 183280,
+        "sha256": "d33a478bbf99d7204f82094b3ed02d2009f665fd000b6702240b98d89e96867d",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "frames": 1,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_nonzero_bbox": [
+          7,
+          25,
+          1018,
+          1024
+        ],
+        "corners_rgba": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "matches_shared_source": true
+      },
+      "old_101_packaged_icon": {
+        "bytes": 378,
+        "sha256": "143db8d500894ea51a12af894ee0367e7c94be538dfecef79777db90c1535d53",
+        "width": 32,
+        "height": 32,
+        "mode": "RGBA",
+        "frames": 1,
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "alpha_nonzero_bbox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "corners_rgba": [
+          [
+            20,
+            84,
+            74,
+            255
+          ],
+          [
+            20,
+            84,
+            74,
+            255
+          ],
+          [
+            20,
+            84,
+            74,
+            255
+          ],
+          [
+            20,
+            84,
+            74,
+            255
+          ]
+        ]
+      },
+      "changes_from_101": {
+        "changed_entries": [
+          "assets/ymtrphone/textures/app/transit.png",
+          "dev/ymtrphone/client/YmtrPhoneApp.class",
+          "fabric.mod.json"
+        ],
+        "added_entries": [],
+        "removed_entries": [],
+        "unchanged_entries": 79
+      },
+      "cover_in_jar": false
+    },
+    "forge": {
+      "jar": "dist/ymtrphone-1.20.1-forge-1.0.2.jar",
+      "jar_bytes": 297414,
+      "jar_sha256": "82ae16995d43026eb3c45d54daec5f24cd5fba944115249eaa1e2c26eaf29b8b",
+      "matches_SHA256SUMS_txt": true,
+      "zip_crc_failure": null,
+      "metadata": {
+        "path": "META-INF/mods.toml",
+        "id": "ymtrphone",
+        "version": "1.0.2",
+        "logoFile": "assets/ymtrphone/textures/app/transit.png",
+        "points_to_shared_source": true
+      },
+      "packaged_icon": {
+        "bytes": 183280,
+        "sha256": "d33a478bbf99d7204f82094b3ed02d2009f665fd000b6702240b98d89e96867d",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "frames": 1,
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_nonzero_bbox": [
+          7,
+          25,
+          1018,
+          1024
+        ],
+        "corners_rgba": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "matches_shared_source": true
+      },
+      "old_101_packaged_icon": {
+        "bytes": 378,
+        "sha256": "143db8d500894ea51a12af894ee0367e7c94be538dfecef79777db90c1535d53",
+        "width": 32,
+        "height": 32,
+        "mode": "RGBA",
+        "frames": 1,
+        "alpha_extrema": [
+          255,
+          255
+        ],
+        "alpha_nonzero_bbox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "corners_rgba": [
+          [
+            20,
+            84,
+            74,
+            255
+          ],
+          [
+            20,
+            84,
+            74,
+            255
+          ],
+          [
+            20,
+            84,
+            74,
+            255
+          ],
+          [
+            20,
+            84,
+            74,
+            255
+          ]
+        ]
+      },
+      "changes_from_101": {
+        "changed_entries": [
+          "META-INF/MANIFEST.MF",
+          "META-INF/mods.toml",
+          "assets/ymtrphone/textures/app/transit.png",
+          "dev/ymtrphone/client/YmtrPhoneApp.class"
+        ],
+        "added_entries": [],
+        "removed_entries": [],
+        "unchanged_entries": 80
+      },
+      "cover_in_jar": false
+    }
+  }
+}

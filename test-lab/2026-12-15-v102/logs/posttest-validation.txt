@@ -1,0 +1,14 @@
+V1.0.2 Logo test - post-test validation
+checked_at=2026-12-15T18:34:15+08:00
+baseline_rows=71
+baseline_changed=0
+baseline_missing=0
+dist_SHA256SUMS_mismatches=0
+fabric_installed_sha256=675b4949467fd011a84822841a4f27b0d7026ec6dde4faed1c9e2a0588696a5d
+forge_installed_sha256=82ae16995d43026eb3c45d54daec5f24cd5fba944115249eaa1e2c26eaf29b8b
+fabric_installed_matches_release=True
+forge_installed_matches_release=True
+fabric_junit_tests=30 failures=0 errors=0 skipped=0 files=9 BrandingAssetsTest=pass
+forge_junit_tests=30 failures=0 errors=0 skipped=0 files=9 BrandingAssetsTest=pass
+fabric_runtime_log=Loading 66 mods; ymtrphone 1.0.2; app registration v1.0.2; Missing texture=0
+forge_runtime_log=app registration v1.0.2; Missing texture=0; old-world version warning=1 (ForgeHooks 1.0.1 -> 1.0.2)

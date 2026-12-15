@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "MCphone 能力与边界配置。文件不存在时自动生成；此后只读，不会被改写。",
+    "坏 JSON / 重复键 / 顶层不是对象时整份不生效：保留上一份继续跑，不会静默全开（/mcphone script capabilities reload 会报原因）。",
+    "preset: hardcore | standard | open（默认 standard）。下面任何一项显式写出都覆盖预设。",
+    "disabled: 全服关闭的能力 id 列表，含 plain 档 —— 关掉后所有 App（含已装）都拿不到。",
+    "能力 id 与档位见能力目录（/mcphone script capabilities 可以列出来）。"
+  ],
+  "_boundary_comment": "resource_move / cross_dimension_transfer / escrow_freezes_decay / remote_machine_read / remote_machine_operate / store_living_entities（本步只解析，没有执行面消费者；不要用 preset 推断运行期语义）",
+  "preset": "standard",
+  "disabled": [],
+  "boundary": {
+    "resource_move": false,
+    "cross_dimension_transfer": false,
+    "escrow_freezes_decay": false,
+    "remote_machine_read": false,
+    "remote_machine_operate": false,
+    "store_living_entities": false
+  }
+}
