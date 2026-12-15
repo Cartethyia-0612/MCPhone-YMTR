@@ -1,0 +1,13 @@
+.gradle/
+.ref/
+**/build/
+**/run/
+.tools/
+*.log
+*.log.gz
+hs_err_pid*.log
+__pycache__/
+*.py[cod]
+
+# Local desktop-harness repair records (not part of the project).
+acl-recovery/
