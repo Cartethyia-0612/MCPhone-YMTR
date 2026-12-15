@@ -14,7 +14,7 @@ import java.util.Set;
 public final class TransitSnapshot {
     public record Stop(long platformId, long stationId, boolean passThrough) {}
 
-    public record Route(long id, String name, String number, int color, String mode,
+    public record Route(long id, String name, String remark, String number, int color, String mode,
                         boolean circular, List<Stop> stops) {
         public Route {
             stops = List.copyOf(stops);

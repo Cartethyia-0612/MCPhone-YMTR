@@ -1,5 +1,6 @@
 package dev.ymtrphone.client;
 
+import dev.ymtrphone.core.RouteLabel;
 import dev.ymtrphone.core.TransitSnapshot;
 import mtr.client.ClientData;
 import mtr.data.Platform;
@@ -52,14 +53,15 @@ public final class YmtrClientAdapter {
                 stops.add(new TransitSnapshot.Stop(item.platformId, station.id, item.stopWithoutOpeningDoors));
             }
             if (stops.isEmpty()) continue;
-            String name = clean(route.name);
             String number = clean(route.lightRailRouteNumber);
-            if (name.isBlank()) name = number.isBlank() ? "#" + route.id : number;
+            RouteLabel label = RouteLabel.parse(route.name)
+                    .withFallbackName(number.isBlank() ? "#" + route.id : number);
             String mode = route.transportMode == null ? "train" : route.transportMode.name().toLowerCase(Locale.ROOT);
-            outRoutes.add(new TransitSnapshot.Route(route.id, name, number, route.color, mode,
+            outRoutes.add(new TransitSnapshot.Route(route.id, label.name(), label.remark(), number, route.color, mode,
                     route.circularState != Route.CircularState.NONE, stops));
         }
         outRoutes.sort(Comparator.comparing(TransitSnapshot.Route::name)
+                .thenComparing(TransitSnapshot.Route::remark)
                 .thenComparing(TransitSnapshot.Route::number)
                 .thenComparingLong(TransitSnapshot.Route::id));
 
@@ -86,6 +88,7 @@ public final class YmtrClientAdapter {
         for (TransitSnapshot.Route route : snapshot.routes()) {
             hash = 31 * hash + route.id();
             hash = 31 * hash + route.name().hashCode();
+            hash = 31 * hash + route.remark().hashCode();
             hash = 31 * hash + route.number().hashCode();
             hash = 31 * hash + route.mode().hashCode();
             hash = 31 * hash + route.color();

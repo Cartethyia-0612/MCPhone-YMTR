@@ -3,6 +3,7 @@ package dev.ymtrphone.server;
 import dev.ymtrphone.core.ArrivalTiming;
 import dev.ymtrphone.core.LiveModels;
 import dev.ymtrphone.core.LiveRules;
+import dev.ymtrphone.core.RouteLabel;
 import mtr.data.DataCache;
 import mtr.data.Platform;
 import mtr.data.RailwayData;
@@ -63,7 +64,7 @@ public final class YmtrLiveBridge {
                 }
                 result.add(new LiveModels.Arrival(
                         route.id,
-                        clean(route.name, 120),
+                        routeDisplayName(route, 120),
                         clean(destination, 120),
                         platform == null ? "" : clean(platform.name, 120),
                         route.color,
@@ -169,6 +170,17 @@ public final class YmtrLiveBridge {
             return "";
         }
         String text = value.split("\\|\\|", 2)[0].replace('|', ' ').trim();
+        if (text.length() > max) {
+            text = text.substring(0, max);
+        }
+        return text;
+    }
+
+    /** Arrival.routeName keeps YMTR's spelling for use when no current snapshot has the route. */
+    private static String routeDisplayName(Route route, int max) {
+        String number = clean(route.lightRailRouteNumber, max);
+        String fallback = number.isBlank() ? "#" + route.id : number;
+        String text = RouteLabel.parse(route.name).withFallbackName(fallback).toYmtrName();
         if (text.length() > max) {
             text = text.substring(0, max);
         }

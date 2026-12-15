@@ -5,6 +5,7 @@ import com.november.mcphone.api.client.ui.PhoneCanvas;
 import com.november.mcphone.api.client.ui.PhoneStyle;
 import dev.ymtrphone.core.ArrivalTiming;
 import dev.ymtrphone.core.LiveModels;
+import dev.ymtrphone.core.RouteLabel;
 import dev.ymtrphone.core.RoutePlanner;
 import dev.ymtrphone.core.TextWrap;
 import dev.ymtrphone.core.TopupPackages;
@@ -312,6 +313,7 @@ final class TransitPage implements IPhonePage {
         List<TransitSnapshot.Route> list = new ArrayList<>();
         for (TransitSnapshot.Route route : snapshot.routes()) {
             if (q.isEmpty() || route.name().toLowerCase(Locale.ROOT).contains(q)
+                    || route.remark().toLowerCase(Locale.ROOT).contains(q)
                     || route.number().toLowerCase(Locale.ROOT).contains(q)) {
                 list.add(route);
             }
@@ -356,8 +358,9 @@ final class TransitPage implements IPhonePage {
         fill(c, x, y, w, h - 1, hover ? st.buttonHoverColor() : st.buttonColor());
         fill(c, x, y, 3, h - 1, color(route.color()));
         text(c, trim(c.font(), route.name(), w - 12), x + 7, y + 4, st.titleColor());
-        String meta = modeName(route.mode()) + (route.number().isBlank() ? "" : " · " + route.number())
-                + (route.circular() ? " · " + tr("ymtrphone.lines.circular") : "");
+        String meta = withRemark(route, modeName(route.mode())
+                + (route.number().isBlank() ? "" : " · " + route.number())
+                + (route.circular() ? " · " + tr("ymtrphone.lines.circular") : ""));
         text(c, trim(c.font(), meta, w - 12), x + 7, y + 15, st.subtleColor());
         addHotspot(x, y, w, h - 1, action);
     }
@@ -384,7 +387,8 @@ final class TransitPage implements IPhonePage {
             int y = top - scroll + 3;
             fill(c, x, y, w, 16, st.buttonColor());
             fill(c, x, y, 3, 16, color(route.color()));
-            text(c, trim(c.font(), modeName(route.mode()) + (route.number().isBlank() ? "" : " · " + route.number()), w - 8), x + 7, y + 4, st.bodyColor());
+            text(c, trim(c.font(), withRemark(route, modeName(route.mode())
+                    + (route.number().isBlank() ? "" : " · " + route.number())), w - 8), x + 7, y + 4, st.bodyColor());
             y += 21;
             text(c, tr("ymtrphone.line.trains"), x, y, st.titleColor());
             y += 11;
@@ -518,9 +522,10 @@ final class TransitPage implements IPhonePage {
                     fill(c, x, y, w, 38, st.buttonColor());
                     fill(c, x, y, 3, 38, color(a.color()));
                     TransitSnapshot.Route known = snapshot.route(a.routeId());
-                    String name = known == null ? a.routeName() : known.name();
-                    text(c, trim(c.font(), name + " → " + a.destination(), w - 46), x + 6, y + 3, st.bodyColor());
-                    text(c, trim(c.font(), rows.detail(), w - 12), x + 6, y + 14, st.subtleColor());
+                    RouteLabel label = known == null ? RouteLabel.parse(a.routeName())
+                            : new RouteLabel(known.name(), known.remark());
+                    text(c, trim(c.font(), label.name() + " → " + a.destination(), w - 46), x + 6, y + 3, st.bodyColor());
+                    text(c, trim(c.font(), withRemark(label.remark(), rows.detail()), w - 12), x + 6, y + 14, st.subtleColor());
                     text(c, rows.formation(), x + 6, y + 25, st.subtleColor());
                     String eta = etaText(a.etaSeconds());
                     text(c, eta, x + w - 3, y + 8, st.accentColor(), true);
@@ -688,7 +693,9 @@ final class TransitPage implements IPhonePage {
                 text(c, trim(c.font(), line + " · " + direction(route, leg), w - 10), x + 7, y + 3, st.titleColor());
                 String path = (board == null ? "?" : board.name()) + " → " + (alight == null ? "?" : alight.name());
                 text(c, trim(c.font(), path, w - 10), x + 7, y + 14, st.bodyColor());
-                text(c, tr("ymtrphone.planner.leg_meta", leg.stops(), minutes(leg.seconds())), x + 7, y + 25, st.subtleColor());
+                String meta = tr("ymtrphone.planner.leg_meta", leg.stops(), minutes(leg.seconds()));
+                if (route != null) meta = withRemark(route, meta);
+                text(c, trim(c.font(), meta, w - 10), x + 7, y + 25, st.subtleColor());
                 final long boardId = leg.boardStationId();
                 addHotspot(x, y, w, 43, () -> openStation(boardId));
                 y += 46;
@@ -826,8 +833,16 @@ final class TransitPage implements IPhonePage {
     }
 
     private String routeMeta(TransitSnapshot.Route route) {
-        return modeName(route.mode())
-                + (route.circular() ? " · " + tr("ymtrphone.lines.loop") : "");
+        return withRemark(route, modeName(route.mode())
+                + (route.circular() ? " · " + tr("ymtrphone.lines.loop") : ""));
+    }
+
+    private static String withRemark(TransitSnapshot.Route route, String details) {
+        return withRemark(route.remark(), details);
+    }
+
+    private static String withRemark(String remark, String details) {
+        return remark.isEmpty() ? details : remark + " · " + details;
     }
 
     private String etaText(int seconds) {

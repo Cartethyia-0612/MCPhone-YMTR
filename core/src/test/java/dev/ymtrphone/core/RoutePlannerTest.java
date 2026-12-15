@@ -12,7 +12,7 @@ class RoutePlannerTest {
         for (int i = 0; i < stops.length; i++) {
             list.add(new TransitSnapshot.Stop(1000 + id * 100 + i, stops[i], false));
         }
-        return new TransitSnapshot.Route(id, "route" + id, "", 0, "train", circular, list);
+        return new TransitSnapshot.Route(id, "route" + id, "", "", 0, "train", circular, list);
     }
 
     private static TransitSnapshot.Station station(long id) {
@@ -72,7 +72,7 @@ class RoutePlannerTest {
                 new TransitSnapshot.Stop(102, 2, true),
                 new TransitSnapshot.Stop(103, 3, false));
         TransitSnapshot snapshot = snapshot(List.of(
-                new TransitSnapshot.Route(1, "r", "", 0, "train", false, stops),
+                new TransitSnapshot.Route(1, "r", "", "", 0, "train", false, stops),
                 route(2, false, 2, 4)));
         assertTrue(RoutePlanner.plan(snapshot, 2, 3, RoutePlanner.Preference.RECOMMENDED).isEmpty());
         assertTrue(RoutePlanner.plan(snapshot, 1, 4, RoutePlanner.Preference.RECOMMENDED).isEmpty());
