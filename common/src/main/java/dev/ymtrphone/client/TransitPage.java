@@ -35,12 +35,12 @@ final class TransitPage implements IPhonePage {
                                  long selectedRouteId, long selectedStationId, Long originId, Long destinationId,
                                  RoutePlanner.Preference preference, RoutePlanner.Journey journey,
                                  boolean planning, boolean planFailed, int planGeneration, String dimension,
-                                 long snapshotFingerprint, int balanceStatus, int balance, int topupStatus,
-                                 int topupCode, boolean topupPending, int arrivalsStatus,
-                                 List<LiveModels.Arrival> arrivals, long arrivalsUpdatedAt,
+                                 long snapshotFingerprint, int balanceStatus, int balance, long balanceRevision,
+                                 boolean balanceStale, int topupStatus, int topupCode, boolean topupPending,
+                                 int arrivalsStatus, long arrivalsRevision, boolean arrivalsStale,
                                  String arrivalsDimension, long arrivalsStationId, int trainsStatus,
-                                 List<LiveModels.TrainInfo> trains, long trainsUpdatedAt,
-                                 String trainsDimension, long trainsRouteId) {}
+                                 long trainsRevision, boolean trainsStale, String trainsDimension,
+                                 long trainsRouteId) {}
 
     private static final ExecutorService PLANNER_EXECUTOR = Executors.newSingleThreadExecutor(task -> {
         Thread thread = new Thread(task, "ymtrphone-planner");
@@ -200,11 +200,11 @@ final class TransitPage implements IPhonePage {
         return new ViewSignature(screen, scroll, maxScroll, input, inputFocused, selectedRouteId,
                 selectedStationId, originId, destinationId, preference, journey, planning, planFailed,
                 planGeneration, dimension, snapshotFingerprint, ClientState.balanceStatus(), ClientState.balance(),
-                ClientState.topupStatus(), ClientState.topupCode(), ClientState.topupPending(),
-                ClientState.arrivalsStatus(), ClientState.arrivals(), ClientState.arrivalsUpdatedAt(),
-                ClientState.arrivalsDimension(), ClientState.arrivalsStationId(), ClientState.trainsStatus(),
-                ClientState.trains(), ClientState.trainsUpdatedAt(), ClientState.trainsDimension(),
-                ClientState.trainsRouteId());
+                ClientState.balanceRevision(), ClientState.balanceStale(), ClientState.topupStatus(),
+                ClientState.topupCode(), ClientState.topupPending(), ClientState.arrivalsStatus(),
+                ClientState.arrivalsRevision(), ClientState.arrivalsStale(), ClientState.arrivalsDimension(),
+                ClientState.arrivalsStationId(), ClientState.trainsStatus(), ClientState.trainsRevision(),
+                ClientState.trainsStale(), ClientState.trainsDimension(), ClientState.trainsRouteId());
     }
 
     private void invalidateHotspots() {
@@ -232,6 +232,9 @@ final class TransitPage implements IPhonePage {
             balance = tr("ymtrphone.common.unavailable");
         }
         text(c, trim(c.font(), balance, w - 10), x + 5, y + 18, st.accentColor());
+        if (status == ClientState.STATUS_OK && ClientState.balanceStale()) {
+            text(c, trim(c.font(), tr("ymtrphone.common.stale"), w - 10), x + 5, y + 27, st.subtleColor());
+        }
         y += 44;
 
         int gap = 4;
@@ -256,6 +259,10 @@ final class TransitPage implements IPhonePage {
                 ? "$" + ClientState.balance() : (ClientState.balanceStatus() == ClientState.STATUS_LOADING ? "…" : tr("ymtrphone.common.unavailable"));
         text(c, tr("ymtrphone.topup.balance", bal), x, y, st.bodyColor());
         y += 10;
+        if (ClientState.balanceStatus() == ClientState.STATUS_OK && ClientState.balanceStale()) {
+            text(c, trim(c.font(), tr("ymtrphone.common.stale"), w), x, y, st.subtleColor());
+            y += 10;
+        }
         int emeralds = 0;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) emeralds = mc.player.getInventory().countItem(Items.EMERALD);
@@ -379,9 +386,11 @@ final class TransitPage implements IPhonePage {
         int trainsStatus = ClientState.trainsStatus();
         boolean matching = (dimension.equals(ClientState.trainsDimension()) && selectedRouteId == ClientState.trainsRouteId());
         List<LiveModels.TrainInfo> trains = matching ? ClientState.trains() : List.of();
+        boolean stale = matching && ClientState.trainsStale();
         int shownTrains = Math.min(trains.size(), 8);
         int trainsHeight = 26 + (trains.isEmpty() ? 16
-                : shownTrains * 31 + (trains.size() > shownTrains ? 10 : 0));
+                : shownTrains * 31 + (trains.size() > shownTrains ? 10 : 0))
+                + (stale ? 11 : 0);
         int contentH = 22 + trainsHeight + 20 + route.stops().size() * 16 + 8;
         scrollList(c, top, contentH, () -> {
             int y = top - scroll + 3;
@@ -392,10 +401,14 @@ final class TransitPage implements IPhonePage {
             y += 21;
             text(c, tr("ymtrphone.line.trains"), x, y, st.titleColor());
             y += 11;
-            if (!matching || trainsStatus == ClientState.STATUS_LOADING) {
+            if (stale) {
+                text(c, tr("ymtrphone.common.stale"), x, y, st.subtleColor());
+                y += 11;
+            }
+            if (!matching || (trainsStatus == ClientState.STATUS_LOADING && trains.isEmpty())) {
                 text(c, tr("ymtrphone.common.loading"), x, y, st.subtleColor());
                 y = top - scroll + 22 + 26;
-            } else if (trainsStatus != ClientState.STATUS_OK) {
+            } else if (trainsStatus != ClientState.STATUS_OK && trains.isEmpty()) {
                 text(c, tr("ymtrphone.line.trains_unavailable"), x, y, st.subtleColor());
                 y = top - scroll + 22 + 26;
             } else if (trains.isEmpty()) {
@@ -475,10 +488,11 @@ final class TransitPage implements IPhonePage {
         boolean matching = dimension.equals(ClientState.arrivalsDimension()) && selectedStationId == ClientState.arrivalsStationId();
         List<LiveModels.Arrival> arrivals = matching ? ClientState.arrivals() : List.of();
         int status = matching ? ClientState.arrivalsStatus() : ClientState.STATUS_LOADING;
+        boolean stale = matching && (ClientState.arrivalsStale() || status == ClientState.STATUS_TIMEOUT);
         int shownArrivals = Math.min(arrivals.size(), 10);
         int arrivalsHeight = 28 + (arrivals.isEmpty() ? 14
                 : shownArrivals * 40 + (arrivals.size() > shownArrivals ? 10 : 0))
-                + (status == ClientState.STATUS_TIMEOUT ? 11 : 0);
+                + (stale ? 11 : 0);
         List<TransitSnapshot.Route> routes = snapshot.routesAtStation(selectedStationId);
         int contentH = 24 + arrivalsHeight + 24 + routes.size() * 25 + 8;
         scrollList(c, top, contentH, () -> {
@@ -499,7 +513,7 @@ final class TransitPage implements IPhonePage {
                 text(c, tr("ymtrphone.time.updated", updatedText(System.currentTimeMillis() - ClientState.arrivalsUpdatedAt())), x + w - 0, y, st.subtleColor(), true);
             }
             y += 11;
-            if (status == ClientState.STATUS_TIMEOUT) {
+            if (stale) {
                 text(c, tr("ymtrphone.station.arrivals_stale"), x, y, st.subtleColor());
                 y += 11;
             }

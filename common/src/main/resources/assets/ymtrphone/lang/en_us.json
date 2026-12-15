@@ -3,6 +3,7 @@
   "ymtrphone.app.description": "Check and top up your YMTR balance, browse routes and stations, see live arrivals and plan journeys.",
   "ymtrphone.common.loading": "Loading…",
   "ymtrphone.common.unavailable": "Unavailable",
+  "ymtrphone.common.stale": "This data may be stale",
   "ymtrphone.home.balance": "YMTR balance",
   "ymtrphone.home.balance_unknown": "Not loaded yet",
   "ymtrphone.home.topup": "Top up",

@@ -3,6 +3,7 @@
   "ymtrphone.app.description": "查询并充值 YMTR 余额，查线路和站点，看实时到站并规划行程。",
   "ymtrphone.common.loading": "加载中…",
   "ymtrphone.common.unavailable": "不可用",
+  "ymtrphone.common.stale": "数据可能已过期",
   "ymtrphone.home.balance": "YMTR 余额",
   "ymtrphone.home.balance_unknown": "暂未读取",
   "ymtrphone.home.topup": "余额充值",
