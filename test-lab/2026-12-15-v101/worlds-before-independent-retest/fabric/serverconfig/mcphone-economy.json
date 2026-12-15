@@ -1,0 +1,9 @@
+{
+  "_comment": [
+    "MCphone 货币配置。文件不存在时自动生成；此后只读，不会被改写。",
+    "每条货币七字段：id / name / symbol / decimals / provider / default / max；",
+    "provider 认 builtin | scoreboard | adapter | emc_legacy；不认识就整条丢弃并报行号。",
+    "多条 default=true 时取第一条；没有 default 就没有默认货币（ctx.currency.default() 为 null）。"
+  ],
+  "currency": []
+}

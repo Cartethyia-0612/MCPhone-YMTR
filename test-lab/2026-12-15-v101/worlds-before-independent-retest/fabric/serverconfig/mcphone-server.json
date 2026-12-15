@@ -1,0 +1,6 @@
+{
+  "allowFriendTeleport": true,
+  "allowChatImages": true,
+  "chatImageMaxKb": 512,
+  "terminalKeepPowered": true
+}

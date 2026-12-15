@@ -1,0 +1,5 @@
+﻿V1.0.1 posttest validation
+baseline rows=66 changed_or_missing=0
+fabric junit: tests=29 failures=0 errors=0 skipped=0
+forge junit: tests=29 failures=0 errors=0 skipped=0
+forge log invalid-message count=0
