@@ -1,7 +1,28 @@
 # Verification record
 
-Checked on 2026-12-15 in the project workspace. The latest source and artifacts are **1.0.2**;
+Checked on 2026-12-15 in the project workspace. The latest source and artifacts are **1.0.3**;
 the independent in-game report was run against the earlier 1.0.0 artifacts.
+
+## 1.0.3 timing, route remarks and silent refresh
+
+Both loader projects passed `gradlew clean test build --offline`: **44 tests, 0 failures, 0
+errors, 0 skipped** in each (up from 30). The new cases cover the complete arrival wording bands and
+millisecond floor, YMTR `||` name splitting and round-tripping, and the live-state machine
+(silent refresh, payload equality, out-of-order replies, target switches, failures/timeouts,
+empty results and top-up precedence). The end-to-end details and the exact artifact hashes
+are in [`V1.0.3-QA-REPORT.md`](../test-lab/2026-12-15-v103/V1.0.3-QA-REPORT.md).
+
+In-game, Fabric and Forge both loaded the rebuilt 1.0.3 jars and displayed the remarks
+`快车`, `区间车`, `下行` and `上行` from real YMTR route names. Fabric's station page showed
+the new `即将到站` and `不到1分钟` wording with destination still present and the route remark
+on the platform line. Frame-by-frame checks over 13.74 seconds on the Fabric home, 18.71
+seconds on its online-train card and 10.02 seconds on the Forge home found no replacement of
+unchanged text; a delayed scoreboard change changed Fabric's displayed balance from `$1149`
+to `$1150` once without an ellipsis. The Forge QA world had no passenger train in service,
+so minute/second boundary output was verified deterministically on both loaders and visually
+on Fabric; Forge covered startup, registration, the home refresh and remarked route screens.
+Raw worlds, logs and captures remain local; only cropped evidence without player names or
+paths is recorded in the report.
 
 ## 1.0.2 branding and packaging checks
 

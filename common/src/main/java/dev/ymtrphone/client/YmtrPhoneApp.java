@@ -47,7 +47,7 @@ public final class YmtrPhoneApp implements IPhoneApp {
 
     @Override
     public String getVersion() {
-        return "1.0.2";
+        return "1.0.3";
     }
 
     @Override
