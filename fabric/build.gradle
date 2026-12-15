@@ -1,0 +1,82 @@
+plugins {
+    id 'java-library'
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = mod_version
+group = 'dev.ymtrphone'
+base.archivesName = 'ymtrphone-fabric'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../common/src/main/java', '../core/src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../common/src/main/resources']
+        }
+    }
+    test {
+        java.srcDirs = ['../core/src/test/java', '../common/src/test/java']
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.architectury.dev/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modRuntimeOnly 'dev.architectury:architectury-fabric:9.2.14'
+    // MCPhone ships this as a nested jar; development runtimes must expose it explicitly.
+    modRuntimeOnly files('../libs/rhino-1.9.1-mcphone.2.jar')
+    modImplementation files('../libs/mcphone-1.12.1-1.20.1-fabric.jar')
+    modImplementation files('../libs/MTR-fabric-1.20.1-3.6.7.jar')
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def dependencyDigests = [
+    'mcphone-1.12.1-1.20.1-fabric.jar': '98d78b9f44539b2efcf8df63f84e6597f2576c6e2d802a6d44c301065e4f07ec',
+    'MTR-fabric-1.20.1-3.6.7.jar': 'fccf440771d7ad70f0dcda170087f6b07023450786f941cf8c75e9072eaa0582',
+    'rhino-1.9.1-mcphone.2.jar': '3e00d6cd612484fd7b9e1bc63e8fabf94c930913564a6224b885bf01d45b5afe'
+]
+tasks.register('verifyDependencies') {
+    inputs.files(dependencyDigests.keySet().collect { "../libs/${it}" })
+    doLast {
+        dependencyDigests.each { name, expected ->
+            def file = project.file("../libs/${name}")
+            def actual = java.security.MessageDigest.getInstance('SHA-256')
+                    .digest(file.bytes).encodeHex().toString()
+            if (actual != expected) throw new GradleException("Checksum mismatch for ${file}: ${actual}")
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn 'verifyDependencies' }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    inputs.property 'version', mod_version
+    filesMatching('fabric.mod.json') {
+        expand version: mod_version
+    }
+}
